@@ -1,0 +1,19 @@
+{
+  "opportunities": [
+    {"id":"autotech-awards","name":"AutoTech Awards","type":"Award","organizer":"AutoTech Events","url":"https://autotechevents.com/home/autotech-awards/","region":"Global","product":"iDART software & diagnostics","category":"Software / connectivity / AI innovation"},
+    {"id":"autotech-breakthrough","name":"AutoTech Breakthrough Awards","type":"Award","organizer":"Tech Breakthrough","url":"https://autotechbreakthrough.com/award-nominations/","region":"Global","product":"SERVIO, OTA, diagnostics","category":"Automotive technology categories"},
+    {"id":"autotech-conf","name":"AutoTech (Detroit)","type":"Event","organizer":"AutoTech Events","url":"https://autotechevents.com/","region":"North America","product":"Full iDART portfolio","category":"Conference & exhibition"},
+    {"id":"ces","name":"CES","type":"Event","organizer":"Consumer Technology Association","url":"https://www.ces.tech/","region":"North America","product":"SDV, OTA, AI","category":"Exhibition"},
+    {"id":"nada","name":"NADA Show","type":"Event","organizer":"NADA","url":"https://www.nada.org/nada-show","region":"North America","product":"Aftersales, dealer tech","category":"Dealer & aftersales exhibition"}
+  ],
+  "discovery_queries": [
+    "automotive software award nominations open",
+    "automotive aftersales award entries",
+    "software-defined vehicle conference call for speakers",
+    "connected vehicle award nominations",
+    "automotive AI innovation award",
+    "vehicle diagnostics conference 2027",
+    "OTA software update automotive summit",
+    "commercial vehicle uptime technology award"
+  ]
+}

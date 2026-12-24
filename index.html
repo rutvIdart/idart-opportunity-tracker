@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iDART | Global Opportunities</title>
+<style>
+:root{--g:#1f3d2c;--lime:#d4f36b;--pur:#5b3784;--ink:#26302c;--mut:#62716a;--bg:#f6f8f5;--line:#dfe6e1}
+*{box-sizing:border-box}body{margin:0;font-family:"Work Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:var(--g);color:#fff;padding:28px 20px}.wrap{max-width:1050px;margin:auto}
+.eyebrow{color:var(--lime);font-size:12px;letter-spacing:2px;font-weight:700}h1{margin:6px 0 4px;font-size:30px}
+#stamp{font-size:13px;color:#cfe3d5}main{padding:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}input,select,button,a.btn{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none}
+input{flex:1;min-width:180px}button,a.btn{cursor:pointer}.pri{background:var(--lime);border-color:#b9d84e;font-weight:700}
+#alert{display:none;padding:12px 14px;border-radius:8px;margin-bottom:14px;font-size:14px}
+.tabs{display:flex;gap:6px;margin:18px 0 10px}.tab{border:0;background:transparent;padding:8px 12px;border-bottom:3px solid transparent;font-weight:600;color:var(--mut)}
+.tab.on{color:var(--pur);border-color:var(--pur)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+summary{cursor:pointer;padding:15px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}summary strong{flex:1;min-width:200px;font-size:16px}
+.tag{font-size:12px;padding:3px 9px;border-radius:20px;background:#ece4f6;color:var(--pur);font-weight:600}
+.ok{color:#2c7a43}.bad{color:#b03a2e}.chg{background:#fff3c4;color:#7a5a00}
+.body{border-top:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.body h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.body p,.body li{margin:0 0 4px;font-size:14px;line-height:1.45}.body ul{padding-left:18px;margin:0}
+.full{grid-column:1/-1}.lead{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.lead a{color:var(--g);font-weight:600}.lead small{color:var(--mut)}
+@media(max-width:640px){.body{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">KPIT · iDART</div><h1>Global Awards &amp; Events</h1><div id="stamp">Loading…</div></div></header>
+<main class="wrap">
+<div id="alert" role="status"></div>
+<div class="bar">
+ <input id="q" type="search" placeholder="Search name, product, region…" aria-label="Search">
+ <select id="type" aria-label="Type"><option value="">Awards &amp; events</option><option>Award</option><option>Event</option></select>
+ <button class="pri" id="reload" type="button">↻ Refresh</button>
+ <a class="btn" id="run" target="_blank" rel="noopener">Run fresh check now ↗</a>
+</div>
+<div class="tabs"><button class="tab on" data-t="ops" type="button">Tracked opportunities</button><button class="tab" data-t="leads" type="button">New leads found</button></div>
+<section id="ops"></section><section id="leads" hidden></section>
+</main>
+<script>
+const REPO="rutvikpit/idart-opportunity-tracker";
+document.getElementById('run').href=`https://github.com/${REPO}/actions/workflows/update.yml`;
+let D=null;const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>Not published on source page</p>';
+const fmt=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'never';
+function draw(){if(!D)return;const q=$('q').value.toLowerCase(),t=$('type').value;
+ $('ops').innerHTML=D.opportunities.filter(o=>(!t||o.type===t)&&JSON.stringify(o).toLowerCase().includes(q)).map(o=>{const d=o.details||{};
+ return `<details><summary><span class="tag">${esc(o.type)}</span><strong>${esc(o.name)}</strong>
+ ${o.changed?'<span class="tag chg">Dates changed</span>':''}<span class="${o.status==='ok'?'ok':'bad'}">${o.status==='ok'?'● Verified today':'● Check failed'}</span></summary>
+ <div class="body">
+ <div><h4>Deadline</h4>${list(d.deadline)}</div><div><h4>Event date</h4>${list(d.event_date)}</div>
+ <div><h4>Eligibility</h4>${list(d.eligibility)}</div><div><h4>Entry fee</h4>${list(d.fee)}</div>
+ <div class="full"><h4>Submission requirements</h4>${list(d.requirements)}</div>
+ <div><h4>Category</h4><p>${esc(o.category)}</p></div><div><h4>Relevant iDART offering</h4><p>${esc(o.product)}</p></div>
+ <div><h4>Organizer · Region</h4><p>${esc(o.organizer)} · ${esc(o.region)}</p></div>
+ <div><h4>Source</h4><p><a href="${esc(o.url)}" target="_blank" rel="noopener">Official page ↗</a><br><small>Last successful check: ${fmt(o.last_success)}</small>${o.error?`<br><small class="bad">${esc(o.error)}</small>`:''}</p></div>
+ </div></details>`}).join('')||'<p>No matches.</p>';
+ $('leads').innerHTML='<p><small>Found automatically in the last 30 days of news. Review and add relevant ones to the tracked list.</small></p>'+
+ D.new_leads.filter(l=>JSON.stringify(l).toLowerCase().includes(q)).map(l=>`<div class="lead">${l.link?`<a href="${esc(l.link)}" target="_blank" rel="noopener">${esc(l.title)}</a>`:`<span class="bad">${esc(l.title)}</span>`}<br><small>${esc(l.source||'')} · ${esc(l.published||'')} · search: “${esc(l.query)}”</small></div>`).join('');}
+async function load(){$('stamp').textContent='Loading latest data…';
+ try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();D=await r.json();
+ const age=(Date.now()-new Date(D.updated_at))/36e5;$('stamp').textContent=`Last updated ${fmt(D.updated_at)} · ${D.checked} sources checked`;
+ const a=$('alert');if(age>30){a.style.display='block';a.style.background='#fde4e1';a.textContent=`⚠ Data is ${Math.round(age)} hours old — the daily update may have failed. Use “Run fresh check now”.`}
+ else if(D.failed){a.style.display='block';a.style.background='#fff3c4';a.textContent=`${D.failed} source(s) could not be checked today. Their last good data is shown.`}else a.style.display='none';
+ draw();}catch(e){$('stamp').textContent='Could not load data. Try Refresh.'}}
+$('q').addEventListener('input',draw);$('type').addEventListener('change',draw);$('reload').addEventListener('click',load);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('ops').hidden=b.dataset.t!=='ops';$('leads').hidden=b.dataset.t!=='leads'}));
+load();
+</script></body></html>
